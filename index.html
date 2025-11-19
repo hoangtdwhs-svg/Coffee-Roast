@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Roasts Gallery</title>
+    <style>
+    /* =========================================
+       1. GLOBAL STYLES
+       ========================================= */
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+        background-color: #f4f4f4; /* Default Light Mode Background */
+    }
+
+    h1 {
+        text-align: center;
+        color: #333;
+    }
+
+    .intro-text {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 1.1rem;
+        line-height: 1.5;
+    }
+
+    /* Image resets to ensure they behave inside figures */
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; 
+        display: block;
+    }
+
+    /* =========================================
+       2. MOBILE VIEW (Default - Mobile First)
+       ========================================= */
+    /* Requirement: One column grid with 10px gap. No media query here. */
+
+    .gallery {
+        display: grid;
+        grid-template-columns: 1fr; /* 1 Column */
+        gap: 10px; /* Gap between rows and columns */
+    }
+
+    figure {
+        margin: 0;
+        background-color: #fff;
+        padding: 15px;
+        border: 1px solid #ddd;
+        /* Default square shape (no border radius yet) */
+    }
+
+    figcaption {
+        margin-top: 10px;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    /* =========================================
+       3. TABLET VIEW (Trigger at 772px)
+       ========================================= */
+    @media screen and (min-width: 772px) {
+        
+        .gallery {
+            /* Requirement: Two column grid */
+            grid-template-columns: 1fr 1fr; 
+        }
+
+        figure {
+            /* Requirement: Circular shape */
+            border-radius: 50%;
+            overflow: hidden; /* Clips image to circle */
+            aspect-ratio: 1 / 1; /* Forces perfect circle dimensions */
+            
+            /* Flex settings to center content inside the circle */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Requirement: Last figure takes up both columns */
+        figure:last-child {
+            grid-column: span 2;
+        }
+    }
+
+    /* =========================================
+       4. LARGE SCREEN VIEW (Trigger at 992px)
+       ========================================= */
+    @media screen and (min-width: 992px) {
+        
+        /* Note: max-width is strictly avoided here as requested */
+
+        .gallery {
+            /* Switching to 3 columns so "spanning" logic is visible */
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        figure {
+            /* Requirement: Remove border radius */
+            border-radius: 0;
+            aspect-ratio: auto; /* Remove forced square/circle ratio */
+        }
+
+        /* Requirement: Every third figure takes up both columns */
+        figure:nth-child(3n) {
+            grid-column: span 2;
+        }
+
+        /* Reset the last-child rule from Tablet so it doesn't conflict 
+           (Unless it is also the 3rd child) */
+        figure:last-child {
+            grid-column: auto;
+        }
+        
+        /* Re-applying the specific case: If the last child happens 
+           to be a 3rd child, the rule above handles it. */
+    }
+
+    /* =========================================
+       5. ACCESSIBILITY: REDUCED MOTION
+       ========================================= */
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            /* Requirement: Remove scroll behavior */
+            scroll-behavior: auto; 
+        }
+        
+        /* Extra safety measure for elements */
+        *, *::before, *::after {
+            transition: none !important;
+            animation: none !important;
+            scroll-behavior: auto !important;
+        }
+    }
+
+    /* =========================================
+       6. ACCESSIBILITY: DARK MODE COLORS
+       ========================================= */
+    /* Requirement: Assuming default is light, create dark mode overrides */
+
+    @media (prefers-color-scheme: dark) {
+        body {
+            background-color: #121212; 
+        }
+        
+        h1, .intro-text {
+            color: #eee; 
+        }
+
+        figure {
+            /* Requirement: Dark background color */
+            background-color: #2c2c2c;
+            
+            /* Requirement: Lighter (yellow-ish) font color */
+            color: #f0e68c; /* Khaki */
+            
+            /* Requirement: Black border color */
+            border: 1px solid black;
+        }
+    }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>The Art of Coffee</h1>
+    </header>
+
+    <main>
+        <p class="intro-text">
+            Explore the different stages of coffee roasting. From the raw green bean to the deep dark french roast, every stage offers a unique flavor profile and aroma.
+        </p>
+
+        <div class="gallery">
+            
+            <figure>
+                <img src="https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?auto=format&fit=crop&w=500&q=60" alt="A pile of raw green coffee beans">
+                <figcaption>Green Coffee Beans</figcaption>
+            </figure>
+
+            <figure>
+                <img src="https://images.unsplash.com/photo-1587049352851-8d4e89186806?auto=format&fit=crop&w=500&q=60" alt="Light roast coffee beans in a scoop">
+                <figcaption>Light Roast</figcaption>
+            </figure>
+
+            <figure>
+                <img src="https://images.unsplash.com/photo-1552346989-e069318e20a5?auto=format&fit=crop&w=500&q=60" alt="Medium roast coffee beans poured on table">
+                <figcaption>Medium Roast</figcaption>
+            </figure>
+
+            <figure>
+                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=500&q=60" alt="Dark roast shiny coffee beans">
+                <figcaption>Dark Roast</figcaption>
+            </figure>
+
+            <figure>
+                <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=500&q=60" alt="Close up of espresso crema">
+                <figcaption>Espresso Blend</figcaption>
+            </figure>
+
+            <figure>
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=500&q=60" alt="A warm cup of coffee on a wooden table">
+                <figcaption>The Perfect Cup</figcaption>
+            </figure>
+
+        </div>
+    </main>
+
+</body>
+</html>
